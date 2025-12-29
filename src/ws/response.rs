@@ -312,19 +312,19 @@ pub struct Kline<'a> {
 }
 
 /// The liquidation data.
+#[allow(non_snake_case)]
 #[derive(Deserialize, Debug)]
-#[serde(rename_all = "camelCase")]
 pub struct Liquidation<'a> {
     /// The updated timestamp (ms).
-    pub updated_time: u64,
+    pub T: u64,
     /// Symbol name.
-    pub symbol: &'a str,
+    pub s: &'a str,
     /// Order side. `Buy`, `Sell`.
-    pub side: &'a str,
+    pub S: &'a str,
     /// Executed size.
-    pub size: &'a str,
+    pub v: &'a str,
     /// Executed price.
-    pub price: &'a str,
+    pub p: &'a str,
 }
 
 // The leveraged token ticker data.
@@ -703,7 +703,7 @@ pub enum FuturePublicResponse<'a> {
     Trade(BasePublicResponse<'a, Vec<Trade<'a>>>),
     Ticker(BaseTickerPublicResponse<'a, FutureTicker<'a>>),
     Kline(BasePublicResponse<'a, Vec<Kline<'a>>>),
-    Liquidation(BasePublicResponse<'a, Liquidation<'a>>),
+    Liquidation(BasePublicResponse<'a, Vec<Liquidation<'a>>>),
     Op(OpResponse<'a>),
 }
 

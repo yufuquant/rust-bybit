@@ -84,7 +84,7 @@ impl Subscriber {
     }
 
     fn sub_liquidation(&mut self, symbol: &str) {
-        self.sub(format!("liquidation.{symbol}"));
+        self.sub(format!("allLiquidation.{symbol}"));
     }
 
     fn sub_lt_kline(&mut self, symbol: &str, interval: &str) {
